@@ -236,13 +236,15 @@ class AutoStartRichPresence {
                         note: "Close and reopen the settings window after!",
                         inline: false,
                         onClick: () => {
-                            const profileID = i;
-                            if (profileID >= this.profiles.length) return this.api.Logger.log("profileSettings too high ID", profileID, id, value);
+                            const profileID = this.profiles.indexOf(profile);
+                            if (profileID < 0) return;
                             this.api.UI.showConfirmationModal("Delete Rich Presence Profile", `Are you sure you want to delete ${this.profiles[profileID]?.pname || "this profile"}? (This will not delete any Discord Developer Applications.)`, {
                                 danger: true,
                                 confirmText: "Delete",
                                 onConfirm: () => {
-                                    this.deleteProfile(profileID);
+                                    const currentIndex = this.profiles.indexOf(profile);
+                                    if (currentIndex < 0) return;
+                                    this.deleteProfile(currentIndex);
                                     this.updateProfiles();
                                     this.api.UI.showToast("[AutoStartRichPresence] Deleted profile", { type: "success" });
                                 }
